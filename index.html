@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SmartTrack | Kalman Filter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+    <h2>SmartTrack</h2>
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#simulation">Simulation</a>
+        <a href="#about">About</a>
+    </div>
+</nav>
+
+<header id="home">
+    <span class="tag">INTELLIGENT TRACKING SYSTEM</span>
+
+    <h1>Smart Object Tracking</h1>
+
+    <p>
+        Real-time position estimation using
+        the Kalman Filter algorithm.
+    </p>
+
+    <a class="primary-btn" href="#simulation">
+        Explore Simulation
+    </a>
+</header>
+
+<main id="simulation">
+
+    <h2>Tracking Dashboard</h2>
+    <p>Adjust the parameters and run the simulation.</p>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <p>Sensor Error (RMSE)</p>
+            <h2 id="sensorError">0.00 m</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Kalman Error (RMSE)</p>
+            <h2 id="kalmanError">0.00 m</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Error Reduction</p>
+            <h2 id="accuracy">0.00%</h2>
+        </div>
+
+    </div>
+
+    <div class="dashboard">
+
+        <section class="panel controls">
+
+            <h3>Simulation Controls</h3>
+
+            <label for="speed">
+                Object Speed:
+                <span id="speedValue">2</span> m/s
+            </label>
+
+            <input type="range" id="speed"
+                   min="1" max="5" step="0.5" value="2">
+
+            <label for="noise">
+                Sensor Noise:
+                <span id="noiseValue">5</span> m
+            </label>
+
+            <input type="range" id="noise"
+                   min="1" max="20" value="5">
+
+            <label for="steps">Number of Time Steps</label>
+
+            <select id="steps">
+                <option value="50">50 Steps</option>
+                <option value="100">100 Steps</option>
+                <option value="150">150 Steps</option>
+            </select>
+
+            <button id="startBtn">
+                Start Simulation
+            </button>
+
+            <button id="resetBtn" class="secondary-btn">
+                Reset
+            </button>
+
+            <p id="status" aria-live="polite">
+                Ready for simulation
+            </p>
+
+        </section>
+
+        <section class="panel graph">
+
+            <h3>Object Position Analysis</h3>
+
+            <canvas id="trackingChart"
+                    width="800" height="420">
+            </canvas>
+
+            <div class="legend">
+                <span class="actual">● Actual Position</span>
+                <span class="sensor">● Sensor Measurement</span>
+                <span class="estimate">● Kalman Estimate</span>
+            </div>
+
+        </section>
+
+    </div>
+
+    <section class="panel" id="about">
+
+        <h2>About the Project</h2>
+
+        <p>
+            SmartTrack estimates the position of a moving
+            object using noisy sensor measurements.
+            The Kalman Filter combines mathematical
+            predictions with measurements to reduce error.
+        </p>
+
+        <h3>How It Works</h3>
+
+        <div class="process">
+            <div>1. Sensor Input</div>
+            <div>2. Prediction</div>
+            <div>3. Correction</div>
+            <div>4. Position Estimate</div>
+        </div>
+
+        <h3>Applications</h3>
+
+        <div class="applications">
+            <div>GPS Navigation</div>
+            <div>Robotics</div>
+            <div>Drone Tracking</div>
+            <div>Autonomous Vehicles</div>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>SmartTrack | Kalman Filter Academic Project</p>
+    <p>Developed using HTML, CSS and JavaScript</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
